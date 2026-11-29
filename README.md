@@ -18,7 +18,7 @@ and decides nothing, every line of it covered by the specification's conformance
 
 **All five slices are built** (2026-11-10): an instance, created fresh or from a checkpoint; both ends of a
 transfer; cancellation for the caller's own reason; the queries; and retention, conformant to version 0.7.0 of the
-specification in [`spec/`](spec/SPEC.md). Version 0.6.0 is on [crates.io](https://crates.io/crates/beggar). The
+specification in [`spec/`](spec/SPEC.md). Version 0.6.1 is on [crates.io](https://crates.io/crates/beggar). The
 specification is versioned on its own; each crate release names the version it conforms to.
 
 ---
@@ -216,7 +216,7 @@ The caller moves the chunks. `beggar` owns the books.
 | Crappy functions (CRAP score) | 0 |
 | Unsafe code | 0 — enforced by `#![forbid(unsafe_code)]` |
 | `no_std` | Verified on `thumbv7em-none-eabihf` |
-| Published | [crates.io](https://crates.io/crates/beggar) 0.6.0 |
+| Published | [crates.io](https://crates.io/crates/beggar) 0.6.1 |
 
 ---
 

@@ -5,6 +5,13 @@ version it conforms to.
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-11-29
+
+### Published on crates.io
+
+A patch release: the README and the crate's front page change, and nothing the crate does. Conforms to the
+specification's version 0.7.0, as 0.6.0 does.
+
 #### Changed
 - The README says what the gates measure where it said no untested path exists: every row of the decision table
   exercised by a vector, and every line, region and function of the library covered, by every tier and by the
