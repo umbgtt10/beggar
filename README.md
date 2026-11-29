@@ -13,12 +13,13 @@ Recovery is a supplicant. A node that fell behind has no leverage over the peers
 **may refuse**, it may be handed something other than what it asked for, and if ignored its only recourse is to ask
 again. That asymmetry is the whole mechanism, and it is the reason for the name.
 
-`beggar` takes the accounting out: a **formally specified, fully tested registry** of transfer sessions that
-records what moved and decides nothing.
+`beggar` takes the accounting out: a **formally specified registry** of transfer sessions that records what moved
+and decides nothing, every line of it covered by the specification's conformance vectors alone.
 
 **All five slices are built** (2026-11-10): an instance, created fresh or from a checkpoint; both ends of a
 transfer; cancellation for the caller's own reason; the queries; and retention, conformant to version 0.7.0 of the
-specification in [`spec/`](spec/SPEC.md). Version 0.6.0 is on [crates.io](https://crates.io/crates/beggar).
+specification in [`spec/`](spec/SPEC.md). Version 0.6.0 is on [crates.io](https://crates.io/crates/beggar). The
+specification is versioned on its own; each crate release names the version it conforms to.
 
 ---
 
@@ -50,7 +51,8 @@ heights. The caller owns all of that. `beggar` owns the books.
 - **Specified** — a normative, language-independent specification: prose, a JSON Schema, a decision table and 79
   conformance vectors. The crate is one implementation; an independent model of the specification is another.
 - **Verifiable** — every command in every situation is checked against the model over small chunk counts, and the
-  invariants after every call over random sequences. No untested paths exist.
+  invariants after every call over random sequences. The gates require every row of the decision table exercised by
+  a vector, and every line, region and function of `crates/` covered, by every tier and by the vectors alone.
 - **Embeddable** — `no_std + alloc`, zero `unsafe`. Given a bound on open sessions, an open past it is refused, so
   its memory has a ceiling on a microcontroller as on a server.
 - **Observable** — every call reaches a trait-based `Observer`, once, with its receipt: an accepted command, a
@@ -111,7 +113,7 @@ none answer every other command alike. An optional **bound** on open sessions re
 
 | Setting | Default | Deployed |
 |---|---|---|
-| retention | none — every instance states its own | 0 on the IBFT cluster; each other integration's chosen as it is built; high on a host kept for analysis |
+| retention | none — every instance states its own | 0 planned for the IBFT cluster, whose integration is not built yet; each other integration's chosen as it is built; high on a host kept for analysis |
 | bound on open sessions | none — no bound | the integration's to choose |
 
 ### Crash and restart
@@ -279,8 +281,8 @@ drive these tools, each installed once from crates.io:
 
 `beggar` was built in five additive slices -- open a recovery and see it, send it to completion, the receiving end,
 abandon it, look inside and keep what finished -- each a release, each answering every vector of the ones before
-it unchanged. All five are built. A first protocol's integration is built, its recovery split into a control layer
-with `beggar` beneath it; IBFT's follows, beneath the control layer it already has.
+it unchanged. All five are built. The first protocol's integration, Raft's, is built, its recovery split into a
+control layer with `beggar` beneath it; IBFT's follows, beneath the control layer it already has.
 
 See [IMPLEMENTATION-PLAN.md](./docs/IMPLEMENTATION-PLAN.md) for the plan and [DESIGN.md](./docs/DESIGN.md) for the
 design.
@@ -305,19 +307,34 @@ library, `validation/` everything that checks it, and `xtask/` the gates.
 
 ## Siblings
 
-`beggar` is one of four bookkeepers a consensus protocol orchestrates, none aware of the others:
+`faction`, `beggar`, `padrino` and `cartel` are four bookkeepers a consensus protocol orchestrates, none aware of the
+others. The protocol sits in the middle and translates for each at one integration point:
 
-| Bookkeeper | Keeps |
-|---|---|
-| [`faction`](https://crates.io/crates/faction) | Membership: whether the cluster is ready, who joins and leaves, who still answers |
-| [`beggar`](https://crates.io/crates/beggar) | Recovery: which chunks of a transfer have moved, at both ends |
-| [`padrino`](https://crates.io/crates/padrino) | Credentials: who may join and on whose word, every claim checked against its evidence |
-| [`cartel`](https://crates.io/crates/cartel) | Consensus: who voted for what, and when a threshold is reached |
+```text
+                  +--------------------------------+
+   faction   <----+                                +---->   beggar
+   membership     |     the consensus protocol     |        recovery
+                  |     one integration point      |
+   padrino   <----+     for each bookkeeper        +---->   cartel
+   credentials    |                                |        consensus
+                  +--------------------------------+
+```
 
-All are `no_std`, protocol-independent and specified, each with one entry point and an observer; the protocol
-translates for each at one integration point. The difference between `faction` and `beggar` is load-bearing:
-membership has genuine states a node moves between, so `faction` is a state machine and needs transition coverage;
-recovery has none, so `beggar` is a registry and needs invariants.
+| Bookkeeper | Keeps | A call the protocol makes |
+|---|---|---|
+| [`faction`](https://crates.io/crates/faction) | Membership: whether the cluster is ready, who joins and leaves, who still answers | `ReadyObserved { peer_id, epoch }` -- a peer signalled readiness |
+| [`beggar`](https://crates.io/crates/beggar) | Recovery: which chunks of a transfer have moved, at both ends | `ReceiveRecoveryPartial { session_id, first, last, sender, receiver }` -- a run of chunks arrived |
+| [`padrino`](https://crates.io/crates/padrino) | Credentials: who may join and on whose word, every claim checked against its evidence | `VerifyClaim { epoch, claim, rule, evidence }` -- does this claim hold? |
+| [`cartel`](https://crates.io/crates/cartel) | Consensus: who voted for what, and when a threshold is reached | `CastVote { ballot, member, choice }` -- count a member's vote |
+
+All are `no_std`, protocol-independent and specified, each with one entry point and an observer. Raft runs on
+`faction`, `beggar` and `cartel`; `padrino` is not integrated yet. Watch Raft run in the browser at
+[raft.umbertogotti.dev](https://raft.umbertogotti.dev), and read about it in
+[The Ignorant Protocol](https://www.umbertogotti.dev/2026/11/the-ignorant-protocol.html).
+
+The difference between `faction` and `beggar` is load-bearing: membership has genuine states a node moves
+between, so `faction` is a state machine and needs transition coverage; recovery has none, so `beggar` is a registry
+and needs invariants.
 
 ---
 

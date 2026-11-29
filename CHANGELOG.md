@@ -5,6 +5,17 @@ version it conforms to.
 
 ## [Unreleased]
 
+#### Changed
+- The README says what the gates measure where it said no untested path exists: every row of the decision table
+  exercised by a vector, and every line, region and function of the library covered, by every tier and by the
+  vectors alone. Retention's 0 is the value planned for the IBFT cluster, whose integration is not built yet, and
+  the first integration is named, Raft's. Its siblings section shows the four bookkeepers around the protocol, a
+  call each, as the siblings' READMEs now do.
+- The README and the crate's front page say the specification is versioned on its own, and name `padrino`, the
+  fourth bookkeeper, built since 0.6.0.
+- The crate's manifest leaves out `homepage`, which named the repository a second time, as cartel's does.
+- The changelog's 0.6.0 entry has one `Changed` heading, not two.
+
 ## [0.6.0] — 2026-11-16
 
 ### Published on crates.io
@@ -23,8 +34,6 @@ wrote it `null`. The crate's types are unchanged but for the row modules' paths,
 - The row objects move into `rows/`, the README's examples run as doctests, and `Beggar::new` and `Beggar::process`
   are `#[must_use]`, as the siblings' are. `beggar::opening_rows` and its two siblings are now under
   `beggar::rows::`.
-
-#### Changed
 - The specification is 0.7.0: it answers every command as 0.6.1 does, and leaves an absent value out where 0.6.1
   wrote it `null` -- `bound` where there is no bound, `finished` for a session still open -- as faction's and
   cartel's encodings do. The 68 vectors that held one are rewritten, once and on purpose, and `spec/released.json`

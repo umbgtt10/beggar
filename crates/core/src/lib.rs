@@ -14,7 +14,8 @@
 //! what policy are the caller's.
 //!
 //! **All five slices are built** -- conformant to version 0.7.0 of the
-//! specification in the repository's `spec/`.
+//! specification in the repository's `spec/`. The specification is versioned
+//! on its own; each crate release names the version it conforms to.
 //!
 //! # What it does
 //!
