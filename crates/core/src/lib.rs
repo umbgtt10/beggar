@@ -114,10 +114,11 @@
 //!
 //! Beggar is one of four bookkeepers a consensus protocol orchestrates, none
 //! aware of the others: [`faction`](https://crates.io/crates/faction) keeps
-//! membership, [`beggar`](https://crates.io/crates/beggar) recovery, `notary`
-//! credentials (not yet built), and [`cartel`](https://crates.io/crates/cartel)
-//! consensus. All are `no_std`, protocol-independent and specified, each with one
-//! entry point and an observer.
+//! membership, [`beggar`](https://crates.io/crates/beggar) recovery,
+//! [`padrino`](https://crates.io/crates/padrino) credentials, and
+//! [`cartel`](https://crates.io/crates/cartel) consensus. All are `no_std`,
+//! protocol-independent and specified, each with one entry point and an
+//! observer.
 //! Faction is a state machine; beggar, like cartel, is a registry: every outcome
 //! is a function of the command and the session's record.
 //!
