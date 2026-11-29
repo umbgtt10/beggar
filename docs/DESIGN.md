@@ -247,15 +247,16 @@ policy** — [`P1-ADR-CancelEvictsWithoutATombstone`](ADRs/P1-ADR-CancelEvictsWi
 
 ## 6. Retention
 
-How many finished sessions beggar keeps is configuration — **0** on the IBFT cluster — and it changes what a query
-can answer and nothing else: every terminal output is emitted whatever is kept — [`P1-ADR-RetentionGovernsQueriesNeverEmission`](ADRs/P1-ADR-RetentionGovernsQueriesNeverEmission.md).
-A finished session, completed or cancelled, is kept as it stood, with the number of the receipt that finished it;
-past the retention the one that finished earliest goes. Whether it completed is its chunk set, full or not; the
-cancel's reason stays in the log. **It has no default** — decided 2026-11-10: every instance states its own.
+How many finished sessions beggar keeps is configuration — **0** planned for the IBFT cluster — and it changes what a
+query can answer and nothing else: every terminal output is emitted whatever is kept —
+[`P1-ADR-RetentionGovernsQueriesNeverEmission`](ADRs/P1-ADR-RetentionGovernsQueriesNeverEmission.md). A finished
+session, completed or cancelled, is kept as it stood, with the number of the receipt that finished it; past the
+retention the one that finished earliest goes. Whether it completed is its chunk set, full or not; the cancel's reason
+stays in the log. **It has no default** — decided 2026-11-10: every instance states its own.
 
 | setting | default | deployed |
 |---|---|---|
-| retention | none — every instance states its own | 0 on the IBFT cluster; Raft's chosen at its integration; high on a host kept for analysis |
+| retention | none — every instance states its own | 0 planned for the IBFT cluster, whose integration is not built yet; Raft's chosen at its integration; high on a host kept for analysis |
 | bound on open sessions | none — no bound | the integration's to choose |
 
 **How many sessions may be open is configuration too, and optional** — none by default, no bound; its deployed value
