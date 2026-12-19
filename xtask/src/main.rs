@@ -7,7 +7,9 @@ use serge4rust::gates::crap_gate::CrapGate;
 use serge4rust::gates::deny_gate::DenyGate;
 use serge4rust::gates::dry_gate::DryGate;
 use serge4rust::gates::gate::Gate;
+use serge4rust::gates::grout_gate::GroutGate;
 use serge4rust::gates::iceberg_gate::IcebergGate;
+use serge4rust::gates::shuck_gate::ShuckGate;
 use serge4rust::gates::stage::Stage;
 use serge4rust::gates::stern_gate::SternGate;
 use serge4rust::gates::twin_gate::TwinGate;
@@ -77,18 +79,19 @@ fn run_stage2() -> ExitCode {
     // The house rules reach xtask as well, so the crate that runs the gates is
     // held to them too, and the ladder, the memory tier and the cluster
     // simulation, whose tests are held to them as tests.
-    let stern = SternGate::new(
-        &runner,
-        manifest_path.clone(),
-        vec![
-            String::from(CORE_PACKAGE),
-            String::from(CORE_VALIDATION_PACKAGE),
-            String::from(LADDER_PACKAGE),
-            String::from(MEMORY_PACKAGE),
-            String::from(SPEC_MODEL_PACKAGE),
-            String::from(XTASK_PACKAGE),
-        ],
-    );
+    let house_packages = vec![
+        String::from(CORE_PACKAGE),
+        String::from(CORE_VALIDATION_PACKAGE),
+        String::from(LADDER_PACKAGE),
+        String::from(MEMORY_PACKAGE),
+        String::from(SPEC_MODEL_PACKAGE),
+        String::from(XTASK_PACKAGE),
+    ];
+    let stern = SternGate::new(&runner, manifest_path.clone(), house_packages.clone());
+    // Right behind stern4rust and on the same packages, the design rules and
+    // the test rules: stern4rust's own until it split into three tools at 0.28.
+    let grout = GroutGate::new(&runner, manifest_path.clone(), house_packages.clone());
+    let shuck = ShuckGate::new(&runner, manifest_path.clone(), house_packages);
 
     // Second, for the same reason stern4rust is first: removing a duplicate
     // moves code between files, which changes what the three behind it measure.
@@ -158,6 +161,8 @@ fn run_stage2() -> ExitCode {
 
     let gates: Vec<&dyn Gate> = vec![
         &stern,
+        &grout,
+        &shuck,
         &dry,
         &crap,
         &coverage,
