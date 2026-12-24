@@ -211,7 +211,7 @@ The caller moves the chunks. `beggar` owns the books.
 |---|---|
 | Core productive LOC | ~670 |
 | Specification | [`spec/`](./spec/SPEC.md) 0.7.0 — its independent model and the crate answer all 79 vectors as written, each kept as released |
-| Total tests | 493 |
+| Total tests | 372 |
 | Code coverage (productive) | 100%, over every tier and over the conformance tier alone |
 | Crappy functions (CRAP score) | 0 |
 | Unsafe code | 0 — enforced by `#![forbid(unsafe_code)]` |
