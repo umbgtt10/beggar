@@ -72,6 +72,18 @@ fn run_of_recoveries_cancelled_midway_holds_after_the_last_what_it_held_after_th
 }
 
 #[test]
+fn run_of_recoveries_cancelled_midway_with_none_kept_gives_back_after_the_last_all_it_took() {
+    // Arrange
+    let sequence = RecoverySequence::new(&ALLOCATOR, vec![1, 3, 5, 7, 2, 4, 6, 8], Some(5), 0);
+
+    // Act
+    let profile = sequence.run(RECOVERIES);
+
+    // Assert
+    assert_eq!(profile.after_all, profile.skeleton, "{profile:?}");
+}
+
+#[test]
 fn run_of_recoveries_in_order_holds_after_the_last_what_it_held_after_the_first() {
     // Arrange
     let sequence = RecoverySequence::new(&ALLOCATOR, (1..=8).collect(), None, 0);
@@ -89,6 +101,18 @@ fn run_of_recoveries_in_order_holds_after_the_last_what_it_held_after_the_first(
         "bytes held inside a call beyond the state it left: {profile:?}"
     );
     assert_eq!(profile.after_all, profile.after_full, "{profile:?}");
+}
+
+#[test]
+fn run_of_recoveries_in_order_with_none_kept_gives_back_after_the_last_all_it_took() {
+    // Arrange
+    let sequence = RecoverySequence::new(&ALLOCATOR, (1..=8).collect(), None, 0);
+
+    // Act
+    let profile = sequence.run(RECOVERIES);
+
+    // Assert
+    assert_eq!(profile.after_all, profile.skeleton, "{profile:?}");
 }
 
 #[test]
