@@ -5,6 +5,20 @@ version it conforms to.
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-12-28
+
+### Published on crates.io
+
+A patch release: an instance gives back the room its open sessions took once the last of them closes, and
+answers every command as 0.6.1 does. Conforms to the specification's version 0.7.0, as 0.6.1 does.
+
+#### Changed
+- The registry's open sessions are replaced by a new, empty list when the last one completes or is cancelled. An
+  emptied list kept its room, four sessions' worth (272 bytes on a 32-bit board), for good in every instance that
+  recovered or served once.
+- The memory tier shows it: with nothing retained, a hundred recoveries, completed or cancelled midway, leave
+  behind none of the bytes they took.
+
 ## [0.6.1] — 2026-11-29
 
 ### Published on crates.io

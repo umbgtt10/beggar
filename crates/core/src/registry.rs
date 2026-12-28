@@ -10,6 +10,7 @@ use crate::rows::partial_rows::PartialRows;
 use crate::rows::query_rows::QueryRows;
 use crate::session_id::SessionId;
 use crate::session_record::SessionRecord;
+use alloc::vec::Vec;
 
 // The registry: its state, kept in the checkpoint's own shape so ShowRegistry
 // answers it as it stands, and what a command does to it -- a start or an
@@ -38,7 +39,7 @@ impl Registry {
         if held == before {
             Output::RecoveryUnaffected
         } else if held == chunks {
-            let record = self.state.open.remove(index);
+            let record = self.closed(index);
             self.finish(record);
             Output::RecoveryCompleted
         } else {
@@ -68,7 +69,7 @@ impl Registry {
         else {
             return false;
         };
-        let record = self.state.open.remove(index);
+        let record = self.closed(index);
         self.finish(record);
         true
     }
@@ -117,6 +118,16 @@ impl Registry {
     // by the call counted last, after the records of the names before its own
     // and its own earlier finishes; the one that finished earliest let go
     // first when the retained are already as many as the retention.
+    // The open session at the index, taken out. An emptied vector keeps its room, held for good
+    // by every instance that recovered once, so the last session's close replaces it by a new one.
+    fn closed(&mut self, index: usize) -> SessionRecord {
+        let record = self.state.open.remove(index);
+        if self.state.open.is_empty() {
+            self.state.open = Vec::new();
+        }
+        record
+    }
+
     fn finish(&mut self, record: SessionRecord) {
         let retention = self.state.retention;
         if retention == 0 {

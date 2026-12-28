@@ -18,7 +18,7 @@ and decides nothing, every line of it covered by the specification's conformance
 
 **All five slices are built** (2026-11-10): an instance, created fresh or from a checkpoint; both ends of a
 transfer; cancellation for the caller's own reason; the queries; and retention, conformant to version 0.7.0 of the
-specification in [`spec/`](spec/SPEC.md). Version 0.6.1 is on [crates.io](https://crates.io/crates/beggar). The
+specification in [`spec/`](spec/SPEC.md). Version 0.6.2 is on [crates.io](https://crates.io/crates/beggar). The
 specification is versioned on its own; each crate release names the version it conforms to.
 
 ---
@@ -201,7 +201,7 @@ The caller moves the chunks. `beggar` owns the books.
 | `crates/core/` unit tests | Each type and each row in isolation, and the front page's and the README's examples | 98 |
 | `validation/ladder/` | Conformance to the specification, of the model and then of the crate; every command in every situation over small chunk counts, against the model; properties over random command sequences, the crate against the model among them; logs replayed, resynchronising from a checkpoint; no word the vocabulary leaves out | 41 |
 | `validation/core-validation/` | A seeded cluster simulation: registries whose reports to one another are lost, duplicated, reordered and withheld -- pull, push, cancels, restarts under a new incarnation | 72 |
-| `validation/memory/` | A counting allocator: a positive control, then peak and residue over a hundred recoveries | 15 |
+| `validation/memory/` | A counting allocator: a positive control, then peak and residue over a hundred recoveries | 17 |
 
 ---
 
@@ -216,7 +216,7 @@ The caller moves the chunks. `beggar` owns the books.
 | Crappy functions (CRAP score) | 0 |
 | Unsafe code | 0 — enforced by `#![forbid(unsafe_code)]` |
 | `no_std` | Verified on `thumbv7em-none-eabihf` |
-| Published | [crates.io](https://crates.io/crates/beggar) 0.6.1 |
+| Published | [crates.io](https://crates.io/crates/beggar) 0.6.2 |
 
 ---
 
