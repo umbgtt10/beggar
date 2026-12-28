@@ -113,8 +113,8 @@ none answer every other command alike. An optional **bound** on open sessions re
 
 | Setting | Default | Deployed |
 |---|---|---|
-| retention | none — every instance states its own | 0 planned for the IBFT cluster, whose integration is not built yet; each other integration's chosen as it is built; high on a host kept for analysis |
-| bound on open sessions | none — no bound | the integration's to choose |
+| retention | none — every instance states its own | 1,000 on every host deployment of Raft and IBFT, for the queries; each board states its own |
+| bound on open sessions | none — no bound | Raft: one fewer than its most members, a session for each follower; IBFT: none |
 
 ### Crash and restart
 
@@ -209,9 +209,9 @@ The caller moves the chunks. `beggar` owns the books.
 
 | Metric | Value |
 |---|---|
-| Core productive LOC | ~670 |
+| Core productive LOC | ~690 |
 | Specification | [`spec/`](./spec/SPEC.md) 0.7.0 — its independent model and the crate answer all 79 vectors as written, each kept as released |
-| Total tests | 372 |
+| Total tests | 374 |
 | Code coverage (productive) | 100%, over every tier and over the conformance tier alone |
 | Crappy functions (CRAP score) | 0 |
 | Unsafe code | 0 — enforced by `#![forbid(unsafe_code)]` |
@@ -289,8 +289,8 @@ clone, on each machine.
 
 `beggar` was built in five additive slices -- open a recovery and see it, send it to completion, the receiving end,
 abandon it, look inside and keep what finished -- each a release, each answering every vector of the ones before
-it unchanged. All five are built. The first protocol's integration, Raft's, is built, its recovery split into a
-control layer with `beggar` beneath it; IBFT's follows, beneath the control layer it already has.
+it unchanged. All five are built, and so are both protocols' integrations, each recovery split into a control
+layer with `beggar` beneath it: Raft's first, then IBFT's, beneath the control layer it already had.
 
 See [IMPLEMENTATION-PLAN.md](./docs/IMPLEMENTATION-PLAN.md) for the plan and [DESIGN.md](./docs/DESIGN.md) for the
 design.
